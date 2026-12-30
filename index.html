@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pesan nasi kotak, prasmanan, dan snack box di Catering Mentari, Surakarta.">
+  <title>Catering Mentari</title>
+
+  <script>
+    // Kalau folder assets tidak lengkap, tampilkan petunjuk supaya halaman tidak kosong.
+    window.addEventListener('error', event => {
+      const berkas = event.target.src || event.target.href || '';
+      if (!berkas.includes('/assets/') || event.target.tagName === 'IMG') return;
+      window.addEventListener('load', () => {
+        document.querySelector('#app').textContent = 'File website tidak lengkap. Tidak bisa memuat: '
+          + berkas + '. Salin ulang index.html dan folder assets dari zip yang sama.';
+      });
+    }, true);
+  </script>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+
+  <!-- Dasar -->
+  <link rel="stylesheet" href="assets/css/base/variables.css">
+  <link rel="stylesheet" href="assets/css/base/base.css">
+  <!-- Komponen -->
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/badge.css">
+  <link rel="stylesheet" href="assets/css/components/card.css">
+  <link rel="stylesheet" href="assets/css/components/form.css">
+  <link rel="stylesheet" href="assets/css/components/table.css">
+  <link rel="stylesheet" href="assets/css/components/tabs.css">
+  <link rel="stylesheet" href="assets/css/components/modal.css">
+  <link rel="stylesheet" href="assets/css/components/feedback.css">
+  <!-- Kerangka -->
+  <link rel="stylesheet" href="assets/css/layout/page.css">
+  <link rel="stylesheet" href="assets/css/layout/navbar.css">
+  <link rel="stylesheet" href="assets/css/layout/footer.css">
+  <link rel="stylesheet" href="assets/css/layout/dashboard.css">
+  <!-- Halaman -->
+  <link rel="stylesheet" href="assets/css/pages/auth.css">
+  <link rel="stylesheet" href="assets/css/pages/public.css">
+  <link rel="stylesheet" href="assets/css/pages/customer.css">
+  <link rel="stylesheet" href="assets/css/pages/staff.css">
+  <!-- Cetak: selalu paling akhir -->
+  <link rel="stylesheet" href="assets/css/print.css">
+
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <dialog id="modal" class="modal" aria-labelledby="modal-judul"></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript>Website ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</noscript>
+</body>
+</html>

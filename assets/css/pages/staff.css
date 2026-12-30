@@ -1,0 +1,302 @@
+/* Isi halaman admin, owner, dan dapur. */
+
+/* ===== Kartu angka ringkasan ===== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+
+.stat {
+  line-height: 1.6;
+}
+
+.stat__value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ===== Grafik batang ===== */
+.chart-card {
+  min-width: 0;
+}
+
+.chart__unit {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* Untung atau rugi: dua batang per bulan. */
+.chart-card--wide {
+  --column-width: 106px;
+  --bar-width: 40px;
+  margin-bottom: 20px;
+}
+
+.chart__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+}
+
+.chart__key {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--color-primary);
+}
+
+.chart__key--cost {
+  margin-left: var(--space-3);
+}
+
+.chart__key--cost,
+.chart__bar.chart__bar--cost {
+  background: var(--color-accent);
+}
+
+.profit {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.profit--up {
+  color: var(--status-done-text);
+}
+
+.profit--down {
+  color: var(--status-cancelled-text);
+}
+
+.chart__note {
+  display: block;
+  padding: 0 var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Kalau batangnya banyak, grafik digeser ke samping di dalam kartunya. */
+.chart {
+  overflow-x: auto;
+}
+
+.chart__canvas {
+  --chart-height: 220px;
+  --axis-width: 52px;
+  position: relative;
+  min-width: calc(var(--axis-width) + var(--columns) * var(--column-width, 92px));
+  padding-top: 28px;
+}
+
+.chart__grid {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  left: 0;
+  height: var(--chart-height);
+}
+
+.chart__line {
+  position: absolute;
+  right: 0;
+  bottom: var(--value);
+  left: var(--axis-width);
+  border-top: 1px solid var(--color-border);
+}
+
+.chart__line small {
+  position: absolute;
+  right: calc(100% + var(--space-2));
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.chart__columns {
+  position: relative;
+  display: flex;
+  margin: 0 0 0 var(--axis-width);
+  padding: 0;
+  list-style: none;
+}
+
+.chart__column {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.chart__plot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: var(--chart-height);
+}
+
+.chart__bar {
+  position: relative;
+  width: var(--bar-width, 48px);
+  height: var(--value);
+  border-radius: 4px 4px 0 0;
+  background: var(--color-primary);
+}
+
+.chart__bar b {
+  position: absolute;
+  bottom: calc(100% + var(--space-1));
+  left: 50%;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.chart__label {
+  display: block;
+  padding: var(--space-2) var(--space-1) 0;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Detail pesanan ===== */
+.order-detail .card__header {
+  margin-bottom: var(--space-4);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order-detail__id {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.order-detail__id .badge {
+  margin-left: 6px;
+  vertical-align: 3px;
+}
+
+.order-detail .two-column {
+  gap: 36px;
+  line-height: 1.7;
+}
+
+.order-detail__locked {
+  margin: 0;
+  padding: 12px 0;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ===== Kelola menu ===== */
+.menu-admin__controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.menu-admin__controls .icon-button:first-of-type {
+  margin-left: auto;
+}
+
+.menu-admin__state {
+  margin-right: auto;
+}
+
+/* ===== Kalender jadwal ===== */
+.calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.calendar__day {
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: none;
+  cursor: pointer;
+}
+
+.calendar__day:hover {
+  background: var(--color-primary-faint);
+}
+
+.calendar__day--has-event {
+  font-weight: 700;
+  background: var(--color-primary-soft);
+}
+
+.calendar__day[aria-pressed="true"] {
+  color: #fff;
+  background: var(--color-primary);
+}
+
+/* ===== Antrian dapur ===== */
+.kitchen-card {
+  margin-bottom: 12px;
+}
+
+@media screen and (max-width: 800px) {
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat {
+    padding: var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .stat__value {
+    font-size: 1.2rem;
+  }
+}
+
+/* ===== Pengeluaran ===== */
+.expense-section {
+  margin-top: var(--space-5);
+}
+
+.expense-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.expense-section__header .card__title {
+  margin: 0;
+}
+
+.expense-section__header .input {
+  width: auto;
+}
+
+/* ===== Data pelanggan ===== */
+.customer-address {
+  min-width: 130px;
+}
+
+/* ===== Kebutuhan bahan di halaman dapur: tiga kolom sama lebar ===== */
+.table-wrap--rata .table {
+  table-layout: fixed;
+}

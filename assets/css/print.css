@@ -1,0 +1,22 @@
+/* Tampilan saat invoice atau laporan dicetak. Harus dimuat paling akhir. */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .navbar,
+  .footer,
+  .sidebar,
+  .no-print {
+    display: none;
+  }
+
+  .dashboard {
+    display: block;
+  }
+
+  .card,
+  .table-wrap {
+    box-shadow: none;
+  }
+}

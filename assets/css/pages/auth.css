@@ -1,0 +1,108 @@
+/* Halaman Masuk, Daftar, dan Lupa Kata Sandi. */
+.auth {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.auth__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 44px;
+  border-radius: 0 140px 140px 0;
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.auth__headline {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.auth__tagline {
+  line-height: normal;
+}
+
+.auth__photo {
+  width: 100%;
+  border-radius: var(--radius-2xl);
+}
+
+.auth__form {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  padding: 36px var(--space-6);
+}
+
+.auth__card {
+  padding: var(--space-7);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+  box-shadow: 0 10px 30px rgba(60, 80, 40, .1);
+}
+
+.auth__title {
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+.auth__title--small {
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+.auth__forgot {
+  margin: 6px 0;
+  text-align: right;
+}
+
+.auth__submit {
+  margin-top: 15px;
+}
+
+.auth__icon {
+  font-size: 3rem;
+  text-align: center;
+}
+
+@media screen and (max-width: 800px) {
+  .auth {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .auth__intro {
+    gap: var(--space-2);
+    padding-bottom: 28px;
+    border-radius: 0 0 60px 60px;
+  }
+
+  .auth__headline {
+    font-size: 1.5rem;
+  }
+
+  .auth__tagline {
+    margin: var(--space-1) 0;
+    font-size: .88rem;
+  }
+
+  .auth__photo {
+    height: 130px;
+    object-fit: cover;
+  }
+
+  .auth__form {
+    padding: 22px var(--space-5);
+  }
+
+  .auth__title {
+    font-size: 1.75rem;
+  }
+}

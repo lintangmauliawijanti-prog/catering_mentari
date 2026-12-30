@@ -1,0 +1,37 @@
+/* Notifikasi singkat dan garis penanda sedang memuat. */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 99;
+  padding: var(--space-3) 22px;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  background: var(--color-primary-dark);
+  transform: translate(-50%, 90px);
+  transition: transform .3s;
+}
+
+.toast--visible {
+  transform: translate(-50%, 0);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 3px;
+  opacity: 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+body.is-loading::before {
+  opacity: 1;
+  transform: scaleX(.85);
+  transition: transform 3s cubic-bezier(.1, .7, .2, 1) .2s, opacity .1s .2s;
+}

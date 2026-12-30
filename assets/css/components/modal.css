@@ -1,0 +1,27 @@
+/* Popup (elemen <dialog>). */
+.modal {
+  width: calc(100% - 32px);
+  max-width: 520px;
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  color: inherit;
+  background: var(--color-surface);
+  overflow: auto;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, .45);
+}
+
+.modal__body {
+  padding: var(--space-6);
+}
+
+.modal__title {
+  margin-top: 0;
+  font-size: 1.3em;
+  color: var(--color-primary);
+}

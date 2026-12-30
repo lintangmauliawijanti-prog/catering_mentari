@@ -1,0 +1,30 @@
+# Konfigurasi lokal
+config.php
+.env
+
+# Data unggahan pengguna (bukti bayar, foto menu, bukti pengiriman)
+uploads/bukti/*
+uploads/menu/*
+uploads/pengiriman/*
+!uploads/bukti/baca.txt
+!uploads/menu/baca.txt
+!uploads/pengiriman/baca.txt
+
+# Cadangan database (hanya file instalasi yang diunggah)
+*.sql
+!database/catering_mentari.sql
+
+# File sementara, log, arsip
+*.log
+*.tmp
+*.bak
+*~
+*.zip
+*.rar
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

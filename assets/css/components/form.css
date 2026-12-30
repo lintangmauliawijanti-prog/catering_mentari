@@ -1,0 +1,150 @@
+/* Label, input, pilihan, dan pesan kesalahan. */
+.form-label {
+  display: block;
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-3) 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  background: var(--color-surface);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.input:hover {
+  border-color: var(--color-border-hover);
+}
+
+.input:focus {
+  outline: 0;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.input--number {
+  width: 80px;
+}
+
+.input--quantity {
+  width: 90px;
+  text-align: center;
+}
+
+.input--file {
+  padding: var(--space-2);
+  border-style: dashed;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.input--file::file-selector-button {
+  margin-right: 12px;
+  padding: var(--space-2) 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: 600 var(--text-sm) var(--font-body);
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  cursor: pointer;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.form-error {
+  min-height: 1.2em;
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+
+.form-error:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+/* ===== Kata sandi dengan tombol lihat ===== */
+.password-field {
+  position: relative;
+}
+
+.password-field__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ===== Kotak pilihan ===== */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 6px 0;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: .88rem;
+  cursor: pointer;
+}
+
+.choice input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.choice:hover {
+  border-color: var(--color-primary);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--color-primary);
+  font-weight: 500;
+  background: var(--color-primary-soft);
+}
+
+.choice:has(input:disabled) {
+  opacity: .45;
+}
+
+/* ===== Jumlah pesanan ===== */
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ===== Pratinjau foto sebelum dikirim ===== */
+.photo-preview {
+  display: block;
+  max-width: 180px;
+  max-height: 180px;
+  margin-top: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+@media screen and (max-width: 800px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid > * {
+    min-width: 0;
+  }
+}

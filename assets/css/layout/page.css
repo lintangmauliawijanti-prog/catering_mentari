@@ -1,0 +1,65 @@
+/* Kerangka isi halaman publik dan pelanggan. */
+.page {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 22px var(--page-gutter) 48px;
+}
+
+.page__title {
+  font-size: var(--text-title);
+  color: var(--color-primary);
+}
+
+.page__heading {
+  font-size: 1.5em;
+  color: var(--color-primary);
+}
+
+.section-title {
+  margin: 34px 0 var(--space-1);
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.breadcrumb {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current] {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+@media screen and (max-width: 800px) {
+  .page__title {
+    font-size: 1.75rem;
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .two-column > * {
+    min-width: 0;
+  }
+}

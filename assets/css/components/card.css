@@ -1,0 +1,116 @@
+/* Kartu putih dan isinya. */
+.card {
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  animation: muncul .5s both;
+}
+
+.card--narrow {
+  max-width: 650px;
+}
+
+/* Judul setebal teks biasa, dan judul yang sedikit lebih besar. */
+.card__title {
+  margin: 0;
+  font-size: 1em;
+}
+
+.card__heading {
+  font-size: 1.17em;
+}
+
+.card__heading--accent {
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+}
+
+.card__image {
+  width: 100%;
+  height: 150px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.card__image--medium {
+  height: 170px;
+}
+
+.card__image--large {
+  height: 260px;
+}
+
+.card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 16px 0;
+}
+
+.card-grid--category {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Kartu yang disusun ke bawah. */
+.card-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ===== Baris keterangan: label di kiri, isi di kanan ===== */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.detail-row:last-child,
+.detail-row--plain {
+  border-bottom: 0;
+}
+
+.detail-row > .badge,
+.detail-row > .chip {
+  flex: none;
+  align-self: center;
+}
+
+.detail-row__value {
+  text-align: right;
+}
+
+/* ===== Foto bukti ===== */
+.proof-photo {
+  display: block;
+  max-width: 200px;
+  max-height: 240px;
+  margin-top: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.proof-photo--thumbnail {
+  width: 64px;
+  height: 64px;
+  margin-top: 0;
+  border: 0;
+  object-fit: cover;
+}
+
+.proof-photo--full {
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
+  border: 0;
+}

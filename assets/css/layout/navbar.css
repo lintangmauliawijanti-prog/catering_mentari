@@ -1,0 +1,226 @@
+/* Menu atas, logo, ikon kembali, dan menu akun. */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 10px var(--page-gutter);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar__menu {
+  display: flex;
+  gap: 26px;
+  margin-right: auto;
+}
+
+.navbar__link {
+  padding: var(--space-2) 0;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.navbar__link:hover,
+.navbar__link[aria-current] {
+  color: var(--color-primary);
+}
+
+.navbar__link[aria-current] {
+  border-color: var(--color-primary);
+}
+
+/* ===== Logo ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.brand--light {
+  color: #fff;
+}
+
+/* ===== Ikon kembali =====
+   Posisinya absolute supaya logo tidak bergeser. */
+.brand-wrap {
+  position: relative;
+}
+
+.back-button {
+  position: absolute;
+  top: 50%;
+  left: -42px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.back-button svg {
+  width: 21px;
+  height: 21px;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  background: rgba(255, 255, 255, .16);
+}
+
+.navbar .back-button {
+  color: var(--color-primary);
+}
+
+.navbar .back-button:hover,
+.navbar .back-button:focus-visible {
+  background: var(--color-primary-soft);
+}
+
+/* ===== Troli dan akun ===== */
+.icon-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.icon-link:hover {
+  background: var(--color-primary-soft);
+}
+
+.icon-link__count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  font-size: .65rem;
+  color: #fff;
+  background: var(--color-accent);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+}
+
+button.avatar {
+  cursor: pointer;
+}
+
+.avatar--large {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  font-size: 1.3rem;
+}
+
+.account-menu {
+  position: absolute;
+  top: 58px;
+  right: var(--page-gutter);
+  z-index: 30;
+  min-width: 190px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.account-menu__item {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-5);
+  border: 0;
+  border-radius: 8px;
+  text-align: left;
+  color: var(--color-text);
+  text-decoration: none;
+  background: none;
+  cursor: pointer;
+}
+
+.account-menu__item:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+/* Layar sempit: ikon memakai ruang kosong di tepi kiri menu atas. */
+@media screen and (max-width: 880px) {
+  .navbar .back-button {
+    left: -5vw;
+    width: calc(5vw + 4px);
+    height: 44px;
+    margin-top: -22px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .navbar .back-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .navbar .brand-wrap {
+    margin-right: auto;
+  }
+
+  .navbar__menu {
+    order: 5;
+    width: 100%;
+    gap: var(--space-4);
+    overflow: auto;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .navbar .back-button {
+    justify-items: start;
+    padding-left: 1px;
+  }
+
+  .navbar .back-button svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .navbar {
+    gap: 6px;
+  }
+}

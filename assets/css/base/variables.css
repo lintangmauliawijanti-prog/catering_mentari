@@ -1,0 +1,90 @@
+/* Design token: satu-satunya tempat mengatur warna, jarak, sudut, bayangan, dan huruf. */
+:root {
+  /* Warna utama */
+  --color-primary: #0f6b2c;
+  --color-primary-dark: #0b4a20;
+  --color-primary-light: #1a9a33;
+  --color-primary-soft: #e7f3dc;
+  --color-primary-faint: #f1f5ea;
+
+  /* Warna aksen */
+  --color-accent: #f28c1b;
+  --color-accent-light: #f9a03b;
+  --color-accent-dark: #ef7f0c;
+  --color-accent-soft: #fff3df;
+
+  /* Warna netral */
+  --color-background: #fdf6ea;
+  --color-surface: #fff;
+  --color-surface-hover: #fbfaf3;
+  --color-text: #1d2b22;
+  --color-text-muted: #6c7a70;
+  --color-border: #e8e1d2;
+  --color-border-hover: #cfc6b2;
+  --color-inactive: #eee9dc;
+  --color-danger: #c0392b;
+
+  /* Warna badge status: latar dan teks */
+  --status-waiting-bg: #fff1c2;
+  --status-waiting-text: #8a6100;
+  --status-process-bg: #d9ebff;
+  --status-process-text: #1d5fa8;
+  --status-done-bg: #d8f3d0;
+  --status-done-text: #1d7a2a;
+  --status-cancelled-bg: #fde0e0;
+  --status-cancelled-text: #b32d2d;
+
+  /* Sidebar */
+  --sidebar-background: linear-gradient(#1b5e2f, #0e3f1d);
+  --sidebar-text: #e6f1e3;
+  --sidebar-active: #3f8a4f;
+  --sidebar-width: 230px;
+
+  /* Tipografi */
+  --font-body: Poppins, system-ui, sans-serif;
+  --font-invoice: Georgia, serif;
+  --text-xs: .78rem;
+  --text-sm: .85rem;
+  --text-md: .95rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.4rem;
+  --text-title: 2.3rem;
+
+  /* Jarak */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 10px;
+  --space-4: 14px;
+  --space-5: 18px;
+  --space-6: 24px;
+  --space-7: 30px;
+
+  /* Sudut */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-pill: 99px;
+
+  /* Bayangan */
+  --shadow-sm: 0 2px 14px rgba(15, 107, 44, .08);
+  --shadow-md: 0 6px 20px rgba(60, 80, 40, .08);
+  --shadow-hover: 0 12px 28px rgba(60, 80, 40, .15);
+  --shadow-button: 0 6px 14px rgba(15, 107, 44, .25);
+  --shadow-menu: 0 8px 24px rgba(0, 0, 0, .15);
+  --shadow-photo: 0 14px 36px rgba(60, 80, 40, .18);
+  --focus-ring: 0 0 0 3px rgba(15, 107, 44, .15);
+
+  /* Ukuran halaman */
+  --page-width: 1100px;
+  --page-gutter: 5%;
+}
+
+/*
+  Batas layar yang dipakai di semua file:
+  880px  ikon kembali menempel ke tepi layar
+  800px  tampilan HP dan tablet kecil
+  480px  HP
+  380px  HP kecil
+*/

@@ -1,0 +1,136 @@
+/* Tombol. Varian: --accent, --outline, --danger, --danger-outline. Ukuran: --small, --block. */
+.btn {
+  display: inline-block;
+  padding: 11px var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: 600 var(--text-md) var(--font-body);
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(var(--color-primary-light), var(--color-primary));
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button);
+}
+
+.btn--accent {
+  background: linear-gradient(var(--color-accent-light), var(--color-accent-dark));
+}
+
+.btn--outline {
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.btn--danger {
+  background: var(--color-danger);
+}
+
+.btn--danger-outline {
+  border: 1.5px solid var(--color-danger);
+  color: var(--color-danger);
+  background: var(--color-surface);
+}
+
+.btn--small {
+  padding: 7px var(--space-5);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Saat data sedang disimpan, tombol tidak bisa diklik dua kali. */
+.is-busy .btn {
+  opacity: .6;
+  pointer-events: none;
+}
+
+/* ===== Baris tombol ===== */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.button-row--end {
+  gap: var(--space-3);
+  justify-content: flex-end;
+  margin-top: var(--space-5);
+}
+
+/* ===== Tombol ikon ===== */
+.icon-button {
+  width: 34px;
+  height: 34px;
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: .9rem;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+/* ===== Saklar aktif / nonaktif ===== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  vertical-align: middle;
+  background: #ccc;
+  cursor: pointer;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left .2s;
+}
+
+.switch[aria-checked="true"] {
+  background: var(--color-primary);
+}
+
+.switch[aria-checked="true"]::after {
+  left: 18px;
+}
+
+@media screen and (max-width: 800px) {
+  .navbar .btn {
+    padding: var(--space-2) 13px;
+    font-size: .84rem;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .navbar .btn {
+    padding: 7px 9px;
+    font-size: .76rem;
+  }
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}

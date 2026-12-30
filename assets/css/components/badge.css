@@ -1,0 +1,40 @@
+/* Badge status dan label kecil. */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.badge--waiting {
+  color: var(--status-waiting-text);
+  background: var(--status-waiting-bg);
+}
+
+.badge--process {
+  color: var(--status-process-text);
+  background: var(--status-process-bg);
+}
+
+.badge--done {
+  color: var(--status-done-text);
+  background: var(--status-done-bg);
+}
+
+.badge--cancelled {
+  color: var(--status-cancelled-text);
+  background: var(--status-cancelled-bg);
+}
+
+.chip {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  font-size: .8rem;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+}

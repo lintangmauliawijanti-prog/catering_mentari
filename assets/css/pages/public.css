@@ -1,0 +1,186 @@
+/* Beranda, menu, detail menu, dan cara pesan. */
+
+/* ===== Beranda ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  padding: var(--space-7) 0;
+}
+
+.hero__title {
+  margin: 0 0 12px;
+  font-size: 2.8rem;
+  line-height: 1.15;
+  color: var(--color-primary);
+}
+
+.hero__photo {
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: var(--shadow-photo);
+  animation: melayang 5s ease-in-out infinite;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  font-weight: 500;
+  text-align: center;
+  list-style: none;
+  background: var(--color-primary-soft);
+}
+
+/* ===== Kartu menu ===== */
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow .2s;
+}
+
+.menu-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.menu-card__name {
+  margin-top: var(--space-3);
+  font-size: 1rem;
+}
+
+.menu-card .btn {
+  margin-top: auto;
+}
+
+.category-name {
+  color: var(--color-primary);
+}
+
+/* ===== Detail menu ===== */
+.product__name {
+  margin-bottom: 0;
+}
+
+.product__price {
+  font-size: var(--text-xl);
+}
+
+.occasions {
+  margin-top: var(--space-4);
+  padding: 12px;
+  border-radius: 14px;
+  font-weight: 500;
+  background: var(--color-primary-soft);
+}
+
+.occasions__title {
+  margin: 0 0 var(--space-2);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.occasions__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  text-align: center;
+  list-style: none;
+}
+
+.occasions__list li {
+  padding: 12px var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.order-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  background: var(--color-primary-soft);
+}
+
+.order-total__amount {
+  font-size: var(--text-xl);
+  color: var(--color-accent);
+}
+
+/* ===== Cara pesan ===== */
+.how-to {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-to__step {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.how-to__number {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.how-to__title {
+  font-size: var(--text-md);
+  color: var(--color-primary);
+}
+
+.info-grid {
+  margin-top: var(--space-5);
+}
+
+.info-box {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  line-height: 1.6;
+  background: var(--color-primary-soft);
+}
+
+.info-box--warning {
+  background: var(--color-accent-soft);
+}
+
+@media screen and (max-width: 800px) {
+  .hero,
+  .how-to {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+    font-size: var(--text-sm);
+  }
+
+  .occasions__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

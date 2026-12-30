@@ -1,0 +1,150 @@
+/* Kerangka halaman admin, owner, dan dapur: sidebar dan judul halaman. */
+.dashboard {
+  display: grid;
+  flex: 1;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+.dashboard__content {
+  min-width: 0;
+  padding: 22px 28px;
+}
+
+.dashboard__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard__title {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.dashboard__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-3);
+  padding: var(--space-5) 12px;
+  border-radius: 22px;
+  background: var(--sidebar-background);
+}
+
+.sidebar .brand {
+  margin: var(--space-1) var(--space-2) var(--space-5);
+}
+
+.sidebar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sidebar__link {
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  text-align: left;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  background: none;
+  cursor: pointer;
+}
+
+.sidebar__link:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+.sidebar__link[aria-current] {
+  color: #fff;
+  background: var(--sidebar-active);
+}
+
+.sidebar__link svg {
+  vertical-align: -4px;
+}
+
+.sidebar__logout {
+  margin-top: auto;
+}
+
+/* Sidebar tetap terlihat saat halaman panjang digulir. */
+@media screen and (min-width: 801px) {
+  .sidebar {
+    position: sticky;
+    top: 10px;
+    align-self: start;
+    height: calc(100vh - 20px);
+    overflow: auto;
+  }
+}
+
+/* Di HP menunya menjadi satu baris yang bisa digeser. */
+@media screen and (max-width: 800px) {
+  .dashboard {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard__content {
+    padding: 20px 16px;
+  }
+
+  .dashboard__header {
+    row-gap: 0;
+  }
+
+  .dashboard__title {
+    font-size: 1.55rem;
+  }
+
+  .dashboard__actions .avatar {
+    display: none;
+  }
+
+  .dashboard__actions .btn {
+    margin-bottom: var(--space-2);
+  }
+
+  .sidebar {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    margin: 0;
+    padding: 12px var(--space-4);
+    border-radius: 0;
+  }
+
+  .sidebar .brand {
+    margin: 0;
+  }
+
+  .sidebar__logout {
+    margin: 0 0 0 auto;
+  }
+
+  .sidebar__menu {
+    flex-direction: row;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sidebar__menu .sidebar__link {
+    flex: none;
+    white-space: nowrap;
+  }
+}
